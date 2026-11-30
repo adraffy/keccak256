@@ -1,0 +1,68 @@
+{
+	"name": "@adraffy/keccak256",
+	"version": "0.1.0",
+	"description": "Fast, tiny, formally verified Keccak-256 in WebAssembly",
+	"keywords": [
+		"keccak",
+		"keccak256",
+		"keccak-256",
+		"ethereum",
+		"wasm",
+		"webassembly",
+		"lean"
+	],
+	"license": "MIT",
+	"author": "raffy.eth",
+	"homepage": "https://github.com/adraffy/keccak256#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/adraffy/keccak256.git"
+	},
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"workerd": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/workerd.js"
+			},
+			"edge-light": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/edge.js"
+			},
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./wasm": "./dist/keccak256.wasm",
+		"./package.json": "./package.json"
+	},
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"gen": "node scripts/gen.ts",
+		"build": "node scripts/build.ts",
+		"test": "node --test test/*.test.ts",
+		"bench": "node bench/bench.ts",
+		"prove": "cd proof && lake build && lake exe check",
+		"prepublishOnly": "npm run gen && git diff --exit-code wasm proof && npm run build && npm test"
+	},
+	"devDependencies": {
+		"@adraffy/keccak": "^1.3.4",
+		"@noble/hashes": "^2.4.0",
+		"esbuild": "^0.28.2",
+		"hash-wasm": "^4.13.0"
+	},
+	"engines": {
+		"node": ">=18"
+	}
+}

@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      # the committed module (and the bytes the proof checks) must be what the generator emits
+      - run: npm run gen && git diff --exit-code wasm proof/Keccak256/Wasm/Bytes.lean
+      - run: npm run build
+      - run: npm test
+
+  prove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the proof
+        working-directory: proof
+        run: lake build
+      - name: Run the spec and the interpreter on test vectors
+        working-directory: proof
+        run: lake exe check

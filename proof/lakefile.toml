@@ -1,0 +1,10 @@
+name = "keccak256"
+defaultTargets = ["Keccak256"]
+
+[[lean_lib]]
+name = "Keccak256"
+
+# executable checks: the spec (and the wasm interpreter) on test vectors
+[[lean_exe]]
+name = "check"
+root = "Check"
