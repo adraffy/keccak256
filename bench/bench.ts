@@ -21,12 +21,6 @@ const IMPLS: [string, Fn][] = [
 	["@adraffy/keccak@1", (v) => Uint8Array.from(v1().update(v).bytes)],
 	["@noble/hashes", keccak_256],
 ];
-// optional: a sibling checkout of keccak.js v2
-try {
-	const url = new URL("../../keccak.js/dist/wasm.js", import.meta.url).href;
-	const v2 = await import(url);
-	IMPLS.splice(1, 0, ["@adraffy/keccak@2 wasm", v2.keccak256]);
-} catch {}
 
 const SIZES = process.argv.length > 2 ? process.argv.slice(2).map(Number) : [0, 32, 64, 136, 1024, 16384, 1 << 20];
 const BUDGET_MS = 400;

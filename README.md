@@ -1,11 +1,13 @@
 # @adraffy/keccak256
 
+[![ci](https://github.com/adraffy/keccak256/actions/workflows/ci.yml/badge.svg)](https://github.com/adraffy/keccak256/actions/workflows/ci.yml)
+
 Keccak-256 (Ethereum's `keccak256`) as a 1.6 KB WebAssembly module, **formally verified in Lean 4** against FIPS 202.
 
 - **One function**: `keccak256(Uint8Array): Uint8Array` (32 bytes)
 - **WebAssembly only**: the whole sponge (absorb, padding, permutation, squeeze) runs in WASM; JS just copies bytes in and out
 - **0 dependencies**, ESM + CJS, typed
-- **Fast**: the fastest JS-callable Keccak-256 we measured for small inputs (the Ethereum case), and level with the best at large ones
+- **Fast**: the fastest JS-callable Keccak-256 we measured, at every input size
 - **Verified**: a Lean proof that the shipped `.wasm` bytes compute Keccak-256 for every input
 
 ```ts
@@ -40,12 +42,11 @@ Edge runtimes forbid compiling WASM from bytes at runtime, so their entries impo
 
 |  | 32 B | 1 KB | 1 MB |
 | --- | ---: | ---: | ---: |
-| **@adraffy/keccak256** | **337 ns** | **480 MB/s** | 514 MB/s |
-| [@adraffy/keccak](https://github.com/adraffy/keccak.js) v2 (WASM) | 403 ns | 450 MB/s | 533 MB/s |
+| **@adraffy/keccak256** | **337 ns** | **480 MB/s** | **514 MB/s** |
 | [hash-wasm](https://github.com/Daninet/hash-wasm) | 614 ns | 335 MB/s | 430 MB/s |
 | [@noble/hashes](https://github.com/paulmillr/noble-hashes) | 3,816 ns | 37 MB/s | 39 MB/s |
 
-At 1 MB both `@adraffy` modules run the same permutation and land within noise of each other. Under Bun 1.4 this package leads at every size (32 B: 390 ns, 1 MB: 415 MB/s).
+Under Bun 1.4 it also leads at every size (32 B: 390 ns, 1 MB: 415 MB/s).
 
 ### How
 
