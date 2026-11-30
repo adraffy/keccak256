@@ -1,4 +1,4 @@
-# @adraffy/keccak256
+# keccak256
 
 [![ci](https://github.com/adraffy/keccak256/actions/workflows/ci.yml/badge.svg)](https://github.com/adraffy/keccak256/actions/workflows/ci.yml)
 
