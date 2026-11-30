@@ -48,6 +48,9 @@
 	"files": [
 		"dist"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"scripts": {
 		"gen": "node scripts/gen.ts",
 		"build": "node scripts/build.ts",

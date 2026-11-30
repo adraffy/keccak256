@@ -1,6 +1,7 @@
 # keccak256
 
 [![ci](https://github.com/adraffy/keccak256/actions/workflows/ci.yml/badge.svg)](https://github.com/adraffy/keccak256/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@adraffy/keccak256)](https://www.npmjs.com/package/@adraffy/keccak256)
 
 Keccak-256 (Ethereum's `keccak256`) as a 1.6 KB WebAssembly module, **formally verified in Lean 4** against FIPS 202.
 
